@@ -1,3 +1,4 @@
+// Сначала восстанавливаем тему, сохранённую при прошлом открытии.
 (function initTheme() {
   const theme = localStorage.getItem('theme');
   if (theme) {
@@ -5,6 +6,7 @@
   }
 })();
 
+// Обработчики кнопок назначаются после загрузки HTML.
 document.addEventListener('DOMContentLoaded', () => {
   const currentTheme = [...document.documentElement.classList]
     .find((cn) => cn.startsWith('theme-'))
@@ -16,6 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   themeButtons.forEach((button) => {
     button.addEventListener('click', () => {
+      // Название темы находится в классе кнопки после _type_.
       const chosenTheme = [...button.classList]
         .find((cn) => cn.includes('_type_'))
         .split('_type_')[1];
@@ -25,12 +28,14 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 });
 
+// Меняем класс html и сохраняем выбор в localStorage.
 function setTheme(theme) {
   document.documentElement.className = '';
   document.documentElement.classList.add(`theme-${theme}`);
   localStorage.setItem('theme', theme);
 }
 
+// Снимаем выделение со всех кнопок и блокируем выбранную.
 function setActiveButton(buttonsArray, theme) {
   buttonsArray.forEach((button) => {
     button.classList.remove('header__theme-menu-button_active');

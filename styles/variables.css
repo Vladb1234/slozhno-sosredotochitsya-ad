@@ -1,4 +1,27 @@
-/*
-  Переменные для вашего проекта
-  и их переопределение под различные устройства
-*/
+/* Базовые значения для светлой темы. */
+:root {
+  --accent-text-color: #353430;
+  --accent-title-text-color: #ffc2e6;
+  --accent-title-section-text-color: #353430;
+  --accent-block-bg-color: #ff8dcb;
+  --accent-block-text-color: #353430;
+  --accent-color-link-hover: #35343066;
+  --page-background-color: #fff1f7;
+  --page-background-image: url("../images/cover-image-light.png");
+  --rec-display: none;
+  --page-padding: 10px;
+  --section-gap: 50px;
+  --small-text-font-size: 18px;
+  /* clamp задаёт нижнюю и верхнюю границы размера заголовка. */
+  --header-title-font-size: clamp(7.25rem, 7.0115rem + 1.0178vw, 7.5rem);
+  --main-line-height: 1.3;
+  --gap: 20px;
+  --small-gap: 10px;
+}
+
+@media (width >= 768px) {
+  :root {
+    --page-padding: 20px;
+    --header-title-font-size: clamp(7.5rem, 0.5625rem + 14.4531vw, 9.8125rem);
+  }
+}

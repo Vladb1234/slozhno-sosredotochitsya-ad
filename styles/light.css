@@ -1,16 +1,13 @@
-/*
-  Специально для светлой темы при наличии класса.
-  Здесь окажутся стили, которые нужно переопределить принудительно,
-  переключая тему
-*/
-
+/* Ручной выбор светлой темы действует при любой системной настройке. */
 :root.theme-light {
-  /* сохраните этот селектор в приведённом виде.
-    Так стили написанные ниже будут иметь больший вес,
-    чем стили в медиазапросе предпочтений пользователя
-  */
-}
-
-.theme-light .page {
-  /* Вам также нужно будет написать ряд подобных селекторов */
+  --accent-text-color: #353430;
+  --accent-title-text-color: #ffc2e6;
+  --accent-title-section-text-color: #353430;
+  --accent-block-bg-color: #ff8dcb;
+  --accent-block-text-color: #353430;
+  --accent-color-link-hover: #35343066;
+  --page-background-color: #fff1f7;
+  --page-background-image: url("../images/cover-image-light.png");
+  --rec-display: none;
+  color-scheme: light;
 }
